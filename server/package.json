@@ -1,0 +1,17 @@
+{
+  "name": "shinehome-server",
+  "version": "1.0.0",
+  "description": "Backend REST API for ShineHome interior design showcase and home decor e-commerce",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.1"
+  }
+}
