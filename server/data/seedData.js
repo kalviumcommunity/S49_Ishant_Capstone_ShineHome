@@ -312,6 +312,25 @@ const designs = [
   }
 ];
 
-const orders = [];
+const orders = [
+  {
+    _id: '66a100000000000000000201',
+    orderId: 'SH-20261206-0001',
+    customerName: 'Aarav Mehta',
+    email: 'aarav.mehta@example.com',
+    items: [
+      {
+        productId: '66a100000000000000000102',
+        name: 'Kyoto Low Walnut Coffee Table',
+        quantity: 1,
+        price: 349
+      }
+    ],
+    paymentMethod: 'UPI',
+    totalAmount: 349,
+    status: 'confirmed',
+    createdAt: '2026-12-06T00:00:00.000Z'
+  }
+];
 
 module.exports = { products, designs, orders };
