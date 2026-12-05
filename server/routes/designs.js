@@ -8,7 +8,7 @@ const {
   buildDesignMongoQuery,
   filterDesignsInMemory
 } = require('../utils/queryHelpers');
-const { validateDesignPayload } = require('../utils/validators');
+const { validateDesignPayload, validateDesignUpdatePayload } = require('../utils/validators');
 
 const router = express.Router();
 
@@ -88,6 +88,55 @@ router.post('/', async (req, res, next) => {
     }
 
     return res.status(201).json({ data: createdDesign });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+/**
+ * PUT /api/designs/:id
+ * Update an existing interior design concept (full or partial update).
+ */
+router.put('/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid design ID format' });
+    }
+
+    const { value, errors } = validateDesignUpdatePayload(req.body);
+    if (errors.length > 0) {
+      return res.status(400).json({
+        error: 'Validation failed',
+        details: errors
+      });
+    }
+
+    let updatedDesign;
+    if (isDbConnected()) {
+      updatedDesign = await Design.findByIdAndUpdate(
+        id,
+        { $set: value },
+        { new: true, runValidators: true }
+      ).lean();
+    } else {
+      const index = seedDesigns.findIndex((item) => item._id === id);
+      if (index !== -1) {
+        seedDesigns[index] = {
+          ...seedDesigns[index],
+          ...value,
+          updatedAt: new Date().toISOString()
+        };
+        updatedDesign = seedDesigns[index];
+      }
+    }
+
+    if (!updatedDesign) {
+      return res.status(404).json({ error: 'Design not found' });
+    }
+
+    return res.status(200).json({ data: updatedDesign });
   } catch (err) {
     return next(err);
   }

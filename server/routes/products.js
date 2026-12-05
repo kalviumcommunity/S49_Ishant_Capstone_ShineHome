@@ -9,7 +9,7 @@ const {
   buildProductMongoQuery,
   filterProductsInMemory
 } = require('../utils/queryHelpers');
-const { validateProductPayload } = require('../utils/validators');
+const { validateProductPayload, validateProductUpdatePayload } = require('../utils/validators');
 
 const router = express.Router();
 
@@ -95,6 +95,55 @@ router.post('/', async (req, res, next) => {
     }
 
     return res.status(201).json({ data: createdProduct });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+/**
+ * PUT /api/products/:id
+ * Update an existing home-decor product (full or partial update).
+ */
+router.put('/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid product ID format' });
+    }
+
+    const { value, errors } = validateProductUpdatePayload(req.body);
+    if (errors.length > 0) {
+      return res.status(400).json({
+        error: 'Validation failed',
+        details: errors
+      });
+    }
+
+    let updatedProduct;
+    if (isDbConnected()) {
+      updatedProduct = await Product.findByIdAndUpdate(
+        id,
+        { $set: value },
+        { new: true, runValidators: true }
+      ).lean();
+    } else {
+      const index = seedProducts.findIndex((item) => item._id === id);
+      if (index !== -1) {
+        seedProducts[index] = {
+          ...seedProducts[index],
+          ...value,
+          updatedAt: new Date().toISOString()
+        };
+        updatedProduct = seedProducts[index];
+      }
+    }
+
+    if (!updatedProduct) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    return res.status(200).json({ data: updatedProduct });
   } catch (err) {
     return next(err);
   }
