@@ -5,8 +5,8 @@ const products = [
     department: 'Furniture',
     category: 'Sofas',
     style: 'Scandinavian',
-    price: 42999,
-    currency: 'INR',
+    price: 899,
+    currency: 'USD',
     inStock: true,
     imageUrl: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc',
     description:
@@ -25,8 +25,8 @@ const products = [
     department: 'Furniture',
     category: 'Tables',
     style: 'Minimalist',
-    price: 16499,
-    currency: 'INR',
+    price: 349,
+    currency: 'USD',
     inStock: true,
     imageUrl: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc',
     description:
@@ -44,8 +44,8 @@ const products = [
     department: 'Appliances',
     category: 'Lighting',
     style: 'Modern',
-    price: 8999,
-    currency: 'INR',
+    price: 179,
+    currency: 'USD',
     inStock: true,
     imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c',
     description:
@@ -64,8 +64,8 @@ const products = [
     department: 'Furniture',
     category: 'Seating',
     style: 'Bohemian',
-    price: 18999,
-    currency: 'INR',
+    price: 399,
+    currency: 'USD',
     inStock: true,
     imageUrl: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91',
     description:
@@ -83,8 +83,8 @@ const products = [
     department: 'Appliances',
     category: 'Lighting',
     style: 'Minimalist',
-    price: 12499,
-    currency: 'INR',
+    price: 249,
+    currency: 'USD',
     inStock: true,
     imageUrl: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15',
     description:
@@ -103,8 +103,8 @@ const products = [
     department: 'Furniture',
     category: 'Storage',
     style: 'Industrial',
-    price: 21500,
-    currency: 'INR',
+    price: 429,
+    currency: 'USD',
     inStock: true,
     imageUrl: 'https://images.unsplash.com/photo-1594620302200-9a762244a156',
     description:
@@ -122,8 +122,8 @@ const products = [
     department: 'Appliances',
     category: 'Smart Home',
     style: 'Modern',
-    price: 14999,
-    currency: 'INR',
+    price: 299,
+    currency: 'USD',
     inStock: true,
     imageUrl: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd',
     description:
@@ -142,8 +142,8 @@ const products = [
     department: 'Furniture',
     category: 'Bedroom',
     style: 'Modern',
-    price: 48500,
-    currency: 'INR',
+    price: 999,
+    currency: 'USD',
     inStock: false,
     imageUrl: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85',
     description:
@@ -281,7 +281,37 @@ const designs = [
         y: 74
       }
     ]
+  },
+  {
+    _id: '66a100000000000000000005',
+    title: 'Kyoto Zen Japandi Living Room',
+    category: 'Japandi',
+    style: 'Japandi',
+    designer: {
+      name: 'Kenji Takahashi',
+      studio: 'WabiForm Studio',
+      email: 'kenji@shinehome.design'
+    },
+    imageUrl: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0',
+    description:
+      'Calm Kyoto-inspired Japandi interior blending low walnut joinery, soft linen seating, and warm diffused floor lighting.',
+    hotspots: [
+      {
+        productId: '66a100000000000000000102',
+        label: 'Kyoto Low Walnut Coffee Table',
+        x: 48,
+        y: 74
+      },
+      {
+        productId: '66a100000000000000000103',
+        label: 'Aurelia Brass Arc Floor Lamp',
+        x: 74,
+        y: 41
+      }
+    ]
   }
 ];
 
-module.exports = { products, designs };
+const orders = [];
+
+module.exports = { products, designs, orders };

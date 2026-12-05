@@ -4,6 +4,7 @@ const cors = require('cors');
 const { connectDB, getDbStatus } = require('./config/db');
 const designsRouter = require('./routes/designs');
 const productsRouter = require('./routes/products');
+const ordersRouter = require('./routes/orders');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,12 +20,13 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
-    database: getDbStatus()
+    dbState: getDbStatus()
   });
 });
 
 app.use('/api/designs', designsRouter);
 app.use('/api/products', productsRouter);
+app.use('/api/orders', ordersRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Route ${req.method} ${req.originalUrl} not found` });

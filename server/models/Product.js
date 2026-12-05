@@ -19,17 +19,17 @@ const productSchema = new mongoose.Schema(
     },
     style: {
       type: String,
-      required: true,
+      default: 'Modern',
       trim: true
     },
     price: {
       type: Number,
       required: true,
-      min: 0
+      min: 0.01
     },
     currency: {
       type: String,
-      default: 'INR',
+      default: 'USD',
       trim: true
     },
     inStock: {
@@ -38,12 +38,12 @@ const productSchema = new mongoose.Schema(
     },
     imageUrl: {
       type: String,
-      required: true,
+      default: '',
       trim: true
     },
     description: {
       type: String,
-      required: true,
+      default: '',
       trim: true
     },
     specifications: {
