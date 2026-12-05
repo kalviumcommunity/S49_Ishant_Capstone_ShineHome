@@ -1,5 +1,14 @@
 # ShineHome — Interior Design Showcase, Room Customization & Home Decor E-Commerce
 
+## Live Deployed Backend
+
+- **Base URL:** https://s49-ishant-capstone-shinehome.onrender.com
+- **Health Check:** https://s49-ishant-capstone-shinehome.onrender.com/api/health
+- **Designs API:** https://s49-ishant-capstone-shinehome.onrender.com/api/designs
+- **Products API:** https://s49-ishant-capstone-shinehome.onrender.com/api/products
+
+---
+
 ## Project Idea & Overview
 
 **ShineHome** is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) web application that bridges interior design inspiration with direct, shoppable home-decor e-commerce. Instead of browsing static inspiration photos and hunting separately for products, users can explore curated room concepts and immediately purchase the featured pieces.
