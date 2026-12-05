@@ -42,13 +42,13 @@ const designSchema = new mongoose.Schema(
     },
     style: {
       type: String,
-      required: true,
+      default: 'Modern',
       trim: true
     },
     designer: {
       name: { type: String, required: true, trim: true },
-      studio: { type: String, required: true, trim: true },
-      email: { type: String, required: true, trim: true }
+      studio: { type: String, default: 'Independent Studio', trim: true },
+      email: { type: String, default: '', trim: true }
     },
     imageUrl: {
       type: String,
@@ -57,7 +57,7 @@ const designSchema = new mongoose.Schema(
     },
     description: {
       type: String,
-      required: true,
+      default: '',
       trim: true
     },
     hotspots: {
