@@ -4,17 +4,20 @@ const productSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: true,
+      required: [true, 'Product name is required'],
       trim: true
     },
     department: {
       type: String,
-      required: true,
-      enum: ['Furniture', 'Appliances']
+      required: [true, 'Product department is required'],
+      enum: {
+        values: ['Furniture', 'Appliances'],
+        message: '{VALUE} must be either Furniture or Appliances'
+      }
     },
     category: {
       type: String,
-      required: true,
+      required: [true, 'Product category is required'],
       trim: true
     },
     style: {
@@ -24,12 +27,13 @@ const productSchema = new mongoose.Schema(
     },
     price: {
       type: Number,
-      required: true,
-      min: 0.01
+      required: [true, 'Product price is required'],
+      min: [0, 'Product price cannot be negative']
     },
     currency: {
       type: String,
       default: 'USD',
+      uppercase: true,
       trim: true
     },
     inStock: {
@@ -53,5 +57,8 @@ const productSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+productSchema.index({ department: 1, category: 1 });
+productSchema.index({ price: 1 });
 
 module.exports = mongoose.model('Product', productSchema);
