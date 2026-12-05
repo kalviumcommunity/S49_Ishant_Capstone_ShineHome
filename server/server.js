@@ -13,6 +13,19 @@ app.use(cors());
 app.use(express.json());
 
 /**
+ * GET /
+ * Root endpoint confirming the ShineHome API service is live.
+ */
+app.get('/', (req, res) => {
+  res.status(200).json({
+    service: 'ShineHome API',
+    status: 'ok',
+    health: '/api/health',
+    timestamp: new Date().toISOString()
+  });
+});
+
+/**
  * GET /api/health
  * Health check reporting server status, current timestamp, and database state.
  */
