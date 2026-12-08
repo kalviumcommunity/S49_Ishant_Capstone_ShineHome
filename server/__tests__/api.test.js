@@ -103,4 +103,32 @@ describe('ShineHome REST API Endpoints', () => {
       expect(res.body.error).toBe('Order not found');
     });
   });
+
+  describe('POST /api/ai/autocomplete', () => {
+    it('returns 200 OK with relevant AI autocomplete suggestions', async () => {
+      const res = await request(app)
+        .post('/api/ai/autocomplete')
+        .send({ query: 'Japandi' });
+
+      expect(res.status).toBe(200);
+      expect(res.body.query).toBe('Japandi');
+      expect(['llm', 'ai-semantic-fallback']).toContain(res.body.source);
+      expect(Array.isArray(res.body.suggestions)).toBe(true);
+      expect(res.body.suggestions.length).toBeGreaterThanOrEqual(4);
+      expect(res.body.suggestions[0]).toHaveProperty('phrase');
+      expect(res.body.suggestions[0]).toHaveProperty('category');
+    });
+
+    it('supports GET /api/ai/autocomplete?q=... and rejects empty queries with 400', async () => {
+      const getRes = await request(app).get('/api/ai/autocomplete?q=brass%20lamp');
+      expect(getRes.status).toBe(200);
+      expect(Array.isArray(getRes.body.suggestions)).toBe(true);
+
+      const badRes = await request(app)
+        .post('/api/ai/autocomplete')
+        .send({ query: '   ' });
+      expect(badRes.status).toBe(400);
+      expect(badRes.body.error).toBeDefined();
+    });
+  });
 });

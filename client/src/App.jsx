@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import AiAutocompleteSearch from './components/AiAutocompleteSearch';
 import './App.css';
 
 const CATEGORIES = [
@@ -108,14 +109,16 @@ function App() {
               modern furniture and lighting catalogs in one seamless workspace.
             </p>
             <div className="hero-actions">
-              <a href="#categories" className="btn btn-primary">
-                Explore Collections
+              <a href="#ai-search" className="btn btn-primary">
+                Try AI Search
               </a>
-              <a href="#api-status" className="btn btn-secondary">
-                Inspect API Status
+              <a href="#categories" className="btn btn-secondary">
+                Explore Collections
               </a>
             </div>
           </section>
+
+          <AiAutocompleteSearch />
 
           <section id="categories" className="section">
             <div className="section-header">

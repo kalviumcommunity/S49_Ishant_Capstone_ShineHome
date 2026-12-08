@@ -5,6 +5,7 @@ const { connectDB, getDbStatus } = require('./config/db');
 const designsRouter = require('./routes/designs');
 const productsRouter = require('./routes/products');
 const ordersRouter = require('./routes/orders');
+const aiRouter = require('./routes/ai');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -40,6 +41,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/designs', designsRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/api/ai', aiRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Route ${req.method} ${req.originalUrl} not found` });
